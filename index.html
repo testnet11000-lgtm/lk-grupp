@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11191d">
+  <meta name="description" content="ЛК Групп — управление и реализация строительных проектов. Генеральный подряд, контроль сроков, бюджета и качества.">
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>ЛК Групп — Управление и реализация строительных проектов</title>
+  <style>:root {
+  font-family: "Manrope", Arial, sans-serif;
+  color: #162026;
+  background: #11191d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #11191d;
+  --ink-soft: #1a262b;
+  --ink-light: #26343a;
+  --gold: #c89a50;
+  --gold-light: #e1bc7c;
+  --paper: #f4f2ed;
+  --paper-deep: #eae6dd;
+  --white: #ffffff;
+  --muted: #667177;
+  --line: rgba(17, 25, 29, 0.14);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; min-width: 320px; background: var(--ink); }
+body, button, a { font-family: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { color: inherit; }
+::selection { color: var(--ink); background: var(--gold-light); }
+:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 5px; }
+
+.site-shell { overflow: hidden; }
+.container { width: min(1280px, calc(100% - 80px)); margin-inline: auto; }
+.section { position: relative; padding: 120px 0; }
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(10, 16, 19, 0.78), rgba(10, 16, 19, 0.08));
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.site-header.is-scrolled {
+  background: rgba(14, 22, 26, 0.94);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(16px);
+}
+.header-inner { width: min(1440px, calc(100% - 64px)); height: 94px; margin-inline: auto; display: flex; align-items: center; gap: 34px; }
+.brand { display: inline-flex; align-items: center; gap: 13px; flex-shrink: 0; }
+.brand img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(200, 154, 80, 0.45); }
+.brand-name { color: var(--white); font-family: "Montserrat", sans-serif; font-size: 20px; font-weight: 800; line-height: 1.1; letter-spacing: 0.045em; }
+.brand-name small { display: block; margin-top: 7px; color: var(--gold-light); font-family: "Manrope", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.24em; }
+.main-nav { display: flex; align-items: center; justify-content: center; gap: 32px; margin-left: auto; }
+.main-nav > a { position: relative; color: rgba(255, 255, 255, 0.78); font-size: 13px; font-weight: 600; white-space: nowrap; transition: color 0.2s ease; }
+.main-nav > a:not(.mobile-projects-link)::after { content: ""; position: absolute; right: 0; bottom: -9px; left: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
+.main-nav > a:hover { color: var(--white); }
+.main-nav > a:hover::after { transform: scaleX(1); }
+.header-action { display: inline-flex; align-items: center; gap: 9px; margin-left: 12px; padding: 13px 19px; border: 1px solid rgba(225, 188, 124, 0.55); color: var(--gold-light); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; transition: background 0.2s ease, color 0.2s ease; }
+.header-action:hover { color: var(--ink); background: var(--gold-light); }
+.menu-toggle { display: none; width: 46px; height: 46px; align-items: center; justify-content: center; margin-left: auto; padding: 0; border: 1px solid rgba(255, 255, 255, 0.2); background: transparent; cursor: pointer; }
+.mobile-projects-link { display: none; }
+
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding-top: 150px; color: var(--white); background: var(--ink); isolation: isolate; }
+.hero-background { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; }
+.hero-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(8, 14, 17, 0.97) 0%, rgba(8, 14, 17, 0.86) 42%, rgba(8, 14, 17, 0.52) 72%, rgba(8, 14, 17, 0.65) 100%), linear-gradient(0deg, rgba(10, 17, 20, 0.88), transparent 48%); }
+.hero-grid { position: absolute; inset: 0; z-index: -1; opacity: 0.12; background-image: linear-gradient(rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 88px 88px; mask-image: linear-gradient(90deg, black, transparent 78%); }
+.hero-inner { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: center; gap: 70px; padding-bottom: 76px; }
+.hero-copy { max-width: 900px; animation: hero-in 0.8s ease-out both; }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: #9a6f36; font-size: 11px; font-weight: 800; letter-spacing: 0.19em; text-transform: uppercase; }
+.eyebrow > span { display: inline-block; width: 34px; height: 2px; background: var(--gold); }
+.hero-eyebrow { margin-bottom: 27px; color: var(--gold-light); }
+.hero h1 { max-width: 950px; margin: 0; font-family: "Montserrat", sans-serif; font-size: clamp(48px, 5.35vw, 79px); font-weight: 700; line-height: 1.06; letter-spacing: -0.045em; }
+.hero h1 em { display: block; color: var(--gold-light); font-style: normal; }
+.hero-lead { max-width: 660px; margin: 30px 0 0; color: rgba(255, 255, 255, 0.7); font-size: 18px; line-height: 1.75; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 39px; }
+.button { display: inline-flex; min-height: 55px; align-items: center; justify-content: center; gap: 12px; padding: 16px 25px; border: 1px solid transparent; font-size: 12px; font-weight: 800; letter-spacing: 0.055em; text-transform: uppercase; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-gold { color: var(--ink); background: var(--gold-light); }
+.button-gold:hover { background: #efcf98; }
+.button-ghost { color: var(--white); border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.03); }
+.button-ghost:hover { border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.08); }
+.hero-emblem { display: flex; flex-direction: column; align-items: center; gap: 22px; animation: hero-in 0.8s 0.12s ease-out both; }
+.emblem-ring { width: 290px; padding: 14px; border: 1px solid rgba(225, 188, 124, 0.48); border-radius: 50%; background: rgba(255, 255, 255, 0.04); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34); backdrop-filter: blur(7px); }
+.emblem-ring img { width: 100%; border-radius: 50%; }
+.hero-emblem > span { color: var(--gold-light); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-align: center; text-transform: uppercase; }
+.hero-principles { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.hero-principles > div { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; padding: 28px 34px 30px 0; }
+.hero-principles > div + div { padding-left: 34px; border-left: 1px solid rgba(255, 255, 255, 0.14); }
+.hero-principles span { grid-row: span 2; color: var(--gold-light); font-size: 11px; font-weight: 700; }
+.hero-principles strong { font-family: "Montserrat", sans-serif; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
+.hero-principles small { margin-top: 6px; color: rgba(255, 255, 255, 0.54); font-size: 12px; line-height: 1.55; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-heading h2 { margin: 19px 0 0; font-family: "Montserrat", sans-serif; font-size: clamp(38px, 4.1vw, 55px); font-weight: 700; line-height: 1.13; letter-spacing: -0.04em; }
+.section-heading-light h2 { color: var(--white); }
+.section-topline { display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; margin-bottom: 55px; }
+.section-topline .section-heading { max-width: 770px; }
+.section-topline > p { max-width: 350px; margin: 0 0 5px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+.about-section { background: var(--paper); }
+.about-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 100px; }
+.about-copy { padding-top: 28px; }
+.large-copy { margin: 0; color: #2a353a; font-size: 23px; font-weight: 500; line-height: 1.6; letter-spacing: -0.02em; }
+.check-list { display: grid; gap: 16px; margin-top: 30px; }
+.check-list span { display: flex; align-items: flex-start; gap: 13px; color: #515d62; font-size: 14px; line-height: 1.6; }
+.check-list svg { flex-shrink: 0; margin-top: 2px; color: #a5783e; }
+.about-quote { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 30px; margin-top: 75px; padding: 43px 48px; color: var(--white); background: var(--ink-soft); }
+.about-quote svg { color: var(--gold); }
+.about-quote p { margin: 0; font-size: clamp(23px, 2.4vw, 33px); line-height: 1.4; letter-spacing: -0.025em; }
+.about-quote strong { color: var(--gold-light); font-weight: 600; }
+.about-quote > span { color: rgba(255, 255, 255, 0.4); font-size: 10px; font-weight: 800; letter-spacing: 0.2em; writing-mode: vertical-rl; }
+.values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 34px; background: var(--line); border: 1px solid var(--line); }
+.value-card { min-height: 245px; padding: 30px 27px; background: var(--paper); }
+.value-card svg { color: #a87b40; }
+.value-card h3 { margin: 25px 0 12px; font-size: 16px; line-height: 1.45; }
+.value-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+.services-section { color: var(--white); background: var(--ink); }
+.services-section::before { content: ""; position: absolute; inset: 0; opacity: 0.1; pointer-events: none; background-image: linear-gradient(90deg, transparent 49.9%, rgba(255,255,255,0.14) 50%, transparent 50.1%); background-size: 25% 100%; }
+.services-section .section-topline > p { color: rgba(255, 255, 255, 0.5); }
+.services-section .eyebrow { color: var(--gold-light); }
+.services-grid { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.service-card { grid-column: span 2; min-height: 310px; padding: 31px; border: 1px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.025); transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease; }
+.service-card:nth-child(4), .service-card:nth-child(5) { grid-column: span 3; }
+.service-card:hover { transform: translateY(-5px); border-color: rgba(225, 188, 124, 0.55); background: rgba(255, 255, 255, 0.05); }
+.service-card-top { display: flex; align-items: flex-start; justify-content: space-between; color: var(--gold-light); }
+.service-card-top > span { color: rgba(255, 255, 255, 0.25); font-family: "Montserrat", sans-serif; font-size: 13px; }
+.service-card h3 { max-width: 300px; margin: 45px 0 17px; font-family: "Montserrat", sans-serif; font-size: 20px; line-height: 1.35; }
+.service-card p { margin: 0; color: rgba(255, 255, 255, 0.52); font-size: 13px; line-height: 1.75; }
+.service-line { width: 34px; height: 2px; margin-top: 26px; background: var(--gold); transition: width 0.25s ease; }
+.service-card:hover .service-line { width: 70px; }
+
+.projects-section { background: var(--paper); }
+.projects-heading { align-items: flex-end; }
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }
+.project-card { min-width: 0; border: 1px solid var(--line); background: #f9f8f5; }
+.project-image-wrap { position: relative; height: 330px; overflow: hidden; background: #d9d7d1; }
+.project-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.project-card:hover .project-image-wrap img { transform: scale(1.035); }
+.project-category { position: absolute; right: 18px; bottom: 18px; left: 18px; width: fit-content; max-width: calc(100% - 36px); padding: 9px 12px; color: var(--white); background: rgba(17, 25, 29, 0.88); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; backdrop-filter: blur(8px); }
+.project-content { padding: 30px 31px 28px; }
+.project-location { color: #9c713a; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.project-content h3 { margin: 13px 0 14px; font-family: "Montserrat", sans-serif; font-size: 24px; line-height: 1.3; letter-spacing: -0.025em; }
+.project-content p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.project-mark { display: flex; align-items: center; gap: 9px; margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--line); color: #90928f; font-size: 9px; font-weight: 800; letter-spacing: 0.17em; }
+.project-mark svg { color: #b1874c; }
+.project-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; }
+.project-featured .project-image-wrap { height: 100%; min-height: 450px; }
+.project-featured .project-content { display: flex; flex-direction: column; justify-content: center; padding: 50px; }
+.project-featured .project-content h3 { font-size: 37px; }
+.project-featured .project-content > p { font-size: 16px; }
+.project-featured .project-content .project-detail { margin-top: 18px; color: #8b9294; font-size: 13px; }
+.project-featured .project-mark { margin-top: auto; }
+
+.process-section { background: var(--paper-deep); }
+.process-heading { max-width: 780px; margin-bottom: 60px; }
+.process-heading > p { max-width: 570px; margin: 22px 0 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
+.process-step { position: relative; min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 10px 25px 0; border-top: 2px solid #b68b4e; }
+.step-number { color: #a5a198; font-family: "Montserrat", sans-serif; font-size: 13px; font-weight: 700; }
+.process-step h3 { margin: 26px 0 13px; font-family: "Montserrat", sans-serif; font-size: 19px; line-height: 1.35; }
+.process-step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.process-step > svg { position: absolute; top: 25px; right: 4px; color: #ad8752; }
+
+.principles-section { color: var(--white); background: var(--ink-soft); }
+.principles-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 100px; }
+.principles-intro h2 { margin: 22px 0; font-family: "Montserrat", sans-serif; font-size: clamp(37px, 3.7vw, 52px); line-height: 1.17; letter-spacing: -0.04em; }
+.principles-intro > p { max-width: 470px; margin: 0; color: rgba(255, 255, 255, 0.5); font-size: 15px; line-height: 1.8; }
+.principles-intro .eyebrow { color: var(--gold-light); }
+.principles-list { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.principles-list article { display: grid; grid-template-columns: 48px 1fr; gap: 15px; padding: 31px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+.principles-list article > span { color: var(--gold-light); font-size: 11px; font-weight: 700; }
+.principles-list h3 { margin: 0 0 10px; font-family: "Montserrat", sans-serif; font-size: 18px; }
+.principles-list p { margin: 0; color: rgba(255, 255, 255, 0.5); font-size: 13px; line-height: 1.7; }
+
+.closing-section { position: relative; padding: 125px 0; color: var(--white); background: radial-gradient(circle at 80% 20%, rgba(200, 154, 80, 0.15), transparent 35%), #0e161a; text-align: center; isolation: isolate; }
+.closing-grid { position: absolute; inset: 0; z-index: -1; opacity: 0.09; background-image: linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px); background-size: 70px 70px; }
+.closing-inner { display: flex; flex-direction: column; align-items: center; }
+.closing-label { margin-bottom: 30px; color: var(--gold-light); font-size: 10px; font-weight: 800; letter-spacing: 0.26em; }
+.closing-inner h2 { margin: 0; font-family: "Montserrat", sans-serif; font-size: clamp(44px, 5.5vw, 75px); line-height: 1.1; letter-spacing: -0.045em; }
+.closing-inner h2 em { color: var(--gold-light); font-style: normal; }
+.closing-inner p { margin: 25px 0 35px; color: rgba(255, 255, 255, 0.48); font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+
+.contacts-section { background: var(--paper); }
+.contacts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+.contact-card { display: flex; align-items: flex-start; gap: 22px; padding: 36px 34px; border: 1px solid var(--line); background: #f9f8f5; transition: border-color 0.25s ease, transform 0.25s ease; }
+.contact-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+.contact-icon { width: 52px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(200, 154, 80, 0.45); color: #9c713a; background: rgba(200, 154, 80, 0.08); }
+.contact-label { color: #9c713a; font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.contact-value { display: block; margin-top: 10px; color: var(--ink); font-family: "Montserrat", sans-serif; font-size: clamp(20px, 2vw, 26px); font-weight: 700; letter-spacing: -0.02em; word-break: break-word; }
+.contact-note { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.site-footer { color: var(--white); background: #0a1114; }
+.footer-top { display: flex; align-items: center; gap: 50px; padding-top: 48px; padding-bottom: 48px; }
+.footer-nav { display: flex; gap: 28px; margin-left: auto; }
+.footer-nav a { color: rgba(255, 255, 255, 0.5); font-size: 12px; transition: color 0.2s ease; }
+.footer-nav a:hover { color: var(--gold-light); }
+.to-top { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.18); color: var(--gold-light); }
+.footer-bottom { display: flex; justify-content: space-between; gap: 30px; padding-top: 22px; padding-bottom: 25px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.35); font-size: 10px; letter-spacing: 0.04em; }
+
+@media (max-width: 1180px) {
+  .header-inner { width: calc(100% - 48px); gap: 24px; }
+  .main-nav { gap: 20px; }
+  .header-action { display: none; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr) 250px; gap: 35px; }
+  .emblem-ring { width: 235px; }
+  .about-layout, .principles-layout { gap: 55px; }
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+  .value-card { min-height: 220px; }
+}
+
+@media (max-width: 900px) {
+  html { scroll-padding-top: 78px; }
+  .container { width: calc(100% - 48px); }
+  .section { padding: 90px 0; }
+  .header-inner { height: 82px; }
+  .brand img { width: 52px; height: 52px; }
+  .menu-toggle { display: flex; }
+  .main-nav { position: absolute; top: 82px; right: 24px; left: 24px; display: none; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 15px 24px 24px; border: 1px solid rgba(225, 188, 124, 0.25); background: rgba(14, 22, 26, 0.98); box-shadow: 0 25px 60px rgba(0,0,0,0.35); }
+  .main-nav.is-open { display: flex; }
+  .main-nav > a { padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,0.09); font-size: 14px; }
+  .main-nav > a::after { display: none; }
+  .main-nav .mobile-projects-link { display: flex; align-items: center; justify-content: space-between; margin-top: 15px; padding: 15px 17px; border: 0; color: var(--ink); background: var(--gold-light); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; }
+  .hero { padding-top: 125px; }
+  .hero-inner { display: block; padding-top: 65px; padding-bottom: 65px; }
+  .hero-copy { max-width: 780px; }
+  .hero-emblem { display: none; }
+  .hero h1 { font-size: clamp(48px, 8vw, 70px); }
+  .hero-principles small { font-size: 11px; }
+  .hero-principles > div { grid-template-columns: 27px 1fr; padding-right: 18px; column-gap: 8px; }
+  .hero-principles > div + div { padding-left: 18px; }
+  .about-layout { grid-template-columns: 1fr; gap: 25px; }
+  .about-copy { max-width: 720px; padding-top: 0; }
+  .section-topline { align-items: flex-start; flex-direction: column; gap: 25px; }
+  .section-topline > p { max-width: 580px; }
+  .service-card { grid-column: span 3; }
+  .service-card:nth-child(4) { grid-column: span 3; }
+  .service-card:nth-child(5) { grid-column: 1 / -1; min-height: 270px; }
+  .project-featured { display: block; }
+  .project-featured .project-image-wrap { height: 390px; min-height: 0; }
+  .project-featured .project-content { padding: 32px; }
+  .project-featured .project-content h3 { font-size: 29px; }
+  .project-featured .project-mark { margin-top: 25px; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .principles-layout { grid-template-columns: 1fr; gap: 50px; }
+  .contacts-grid { grid-template-columns: 1fr; }
+  .footer-top { flex-wrap: wrap; }
+  .footer-nav { order: 3; width: 100%; justify-content: space-between; margin: 0; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .to-top { margin-left: auto; }
+}
+
+@media (max-width: 600px) {
+  .container { width: calc(100% - 40px); }
+  .section { padding: 72px 0; }
+  .header-inner { width: calc(100% - 32px); height: 76px; }
+  .brand { gap: 10px; }
+  .brand img { width: 46px; height: 46px; }
+  .brand-name { font-size: 17px; }
+  .brand-name small { margin-top: 5px; font-size: 7px; }
+  .main-nav { top: 76px; right: 16px; left: 16px; }
+  .menu-toggle { width: 42px; height: 42px; }
+  .hero { min-height: 0; padding-top: 112px; }
+  .hero-shade { background: linear-gradient(90deg, rgba(8,14,17,0.95), rgba(8,14,17,0.72)), linear-gradient(0deg, rgba(10,17,20,0.94), transparent 55%); }
+  .hero-grid { background-size: 60px 60px; }
+  .hero-inner { padding-top: 38px; padding-bottom: 48px; }
+  .hero-eyebrow { margin-bottom: 21px; font-size: 9px; line-height: 1.5; }
+  .eyebrow { gap: 9px; font-size: 9px; letter-spacing: 0.14em; }
+  .eyebrow > span { width: 26px; }
+  .hero h1 { font-size: clamp(36px, 10.8vw, 53px); line-height: 1.08; letter-spacing: -0.04em; }
+  .hero-lead { margin-top: 23px; font-size: 15px; line-height: 1.7; }
+  .hero-actions { flex-direction: column; margin-top: 30px; }
+  .button { width: 100%; min-height: 53px; padding: 15px 18px; font-size: 10px; }
+  .hero-principles { grid-template-columns: 1fr; }
+  .hero-principles > div { padding: 21px 0; }
+  .hero-principles > div + div { padding-left: 0; border-top: 1px solid rgba(255,255,255,0.13); border-left: 0; }
+  .hero-principles small { font-size: 12px; }
+  .section-heading h2 { font-size: clamp(33px, 9.5vw, 43px); }
+  .section-topline { margin-bottom: 36px; }
+  .large-copy { font-size: 19px; }
+  .about-quote { grid-template-columns: 1fr; gap: 18px; margin-top: 45px; padding: 29px 25px; }
+  .about-quote > span { writing-mode: initial; }
+  .about-quote p { font-size: 24px; }
+  .values-grid { grid-template-columns: 1fr; }
+  .value-card { min-height: 0; padding: 27px 25px; }
+  .value-card h3 { margin-top: 20px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card, .service-card:nth-child(4), .service-card:nth-child(5) { grid-column: auto; min-height: 0; padding: 27px 25px; }
+  .service-card h3 { margin-top: 35px; font-size: 19px; }
+  .projects-grid { grid-template-columns: 1fr; gap: 20px; }
+  .project-featured { grid-column: auto; }
+  .project-image-wrap, .project-featured .project-image-wrap { height: 260px; }
+  .project-content, .project-featured .project-content { padding: 25px 23px; }
+  .project-content h3, .project-featured .project-content h3 { font-size: 23px; }
+  .project-featured .project-content > p { font-size: 14px; }
+  .project-featured .project-content .project-detail { display: none; }
+  .process-heading { margin-bottom: 40px; }
+  .process-grid { grid-template-columns: 1fr; gap: 18px; }
+  .process-step { min-height: 0; padding-bottom: 27px; }
+  .process-step h3 { margin-top: 20px; }
+  .principles-intro h2 { font-size: 35px; }
+  .principles-list article { grid-template-columns: 36px 1fr; }
+  .closing-section { padding: 85px 0; }
+  .closing-inner h2 { font-size: clamp(38px, 10.5vw, 52px); }
+  .closing-inner p { font-size: 10px; line-height: 1.7; }
+  .closing-inner .button { width: auto; max-width: 100%; }
+  .contact-card { flex-direction: column; gap: 18px; padding: 27px 25px; }
+  .footer-top { gap: 25px; padding-top: 38px; padding-bottom: 35px; }
+  .footer-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .footer-bottom { flex-direction: column; gap: 10px; line-height: 1.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<link rel="preload" as="image" href="images/lk-grupp-logo.webp"/><link rel="preload" as="image" href="images/avrora.webp"/><div class="site-shell"><header class="site-header "><div class="header-inner"><a class="brand" href="#top" aria-label="ЛК Групп — на главную"><img src="images/lk-grupp-logo.webp" alt="Логотип ЛК Групп"/><span class="brand-name">ЛК ГРУПП<small>ГЕНПОДРЯДЧИК</small></span></a><nav id="main-navigation" class="main-nav " aria-label="Основная навигация"><a href="#about">О компании</a><a href="#services">Направления</a><a href="#projects">Проекты</a><a href="#process">Как работаем</a><a href="#contacts">Контакты</a><a class="mobile-projects-link" href="#projects">Смотреть проекты <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></nav><a class="header-action" href="#projects">Наши проекты <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-navigation"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></header><main><section class="hero" id="top"><img class="hero-background" src="images/avrora.webp" alt="Современный жилой комплекс" loading="eager"/><div class="hero-shade"></div><div class="hero-grid" aria-hidden="true"></div><div class="container hero-inner"><div class="hero-copy"><div class="eyebrow hero-eyebrow"><span></span> Управляющая строительная компания</div><h1>Управление и реализация <em>строительных проектов</em></h1><p class="hero-lead">Организуем строительство, управляем подрядчиками и отвечаем за сроки, бюджет и качество.</p><div class="hero-actions"><a class="button button-gold" href="#projects">Смотреть проекты <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="button button-ghost" href="#services">Наши возможности</a></div></div><div class="hero-emblem" aria-hidden="true"><div class="emblem-ring"><img src="images/lk-grupp-logo.webp" alt=""/></div><span>Масштаб. Контроль. Результат.</span></div></div><div class="container hero-principles"><div><span>01</span><strong>Сроки</strong><small>Планирование и контроль каждого этапа</small></div><div><span>02</span><strong>Бюджет</strong><small>Финансовая дисциплина и прозрачная смета</small></div><div><span>03</span><strong>Качество</strong><small>Ответственность за итоговый результат</small></div></div></section><section class="section about-section" id="about"><div class="container"><div class="about-layout"><div class="section-heading"><div class="eyebrow"><span></span> Кто мы</div><h2>Ваш надёжный партнёр в строительстве</h2></div><div class="about-copy"><p class="large-copy">ЛК Групп — управляющая строительная компания. Берём на себя полную организацию и контроль процесса.</p><div class="check-list"><span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"></path></svg> Организуем и контролируем строительство на всех этапах</span><span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"></path></svg> Профессионально управляем подрядчиками</span><span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"></path></svg> Отвечаем за сроки, бюджет и качество</span></div></div></div><div class="about-quote"><svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-quote"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg><p>Заказчик получает <strong>готовый объект</strong>, а не процесс.</p><span>ЛК ГРУПП</span></div><div class="values-grid"><article class="value-card"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet-cards"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2"></path><path d="M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21"></path></svg><h3>Фиксированный бюджет</h3><p>Контролируем смету и исключаем скрытые расходы на всех этапах работы.</p></article><article class="value-card"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><h3>Снижение рисков</h3><p>Управляем техническими и организационными аспектами строительства.</p></article><article class="value-card"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><h3>Прозрачная отчётность</h3><p>Фиксируем каждый этап и регулярно информируем о статусе проекта.</p></article><article class="value-card"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-check"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg><h3>Персональный руководитель</h3><p>Выделяем ответственного руководителя проекта для оперативной связи.</p></article></div></div></section><section class="section services-section" id="services"><div class="container"><div class="section-topline"><div class="section-heading section-heading-light"><div class="eyebrow"><span></span> Направления деятельности</div><h2>Комплексные решения для строительства</h2></div><p>Единая команда для управления всеми участниками и процессами проекта.</p></div><div class="services-grid"><article class="service-card"><div class="service-card-top"><svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hard-hat"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"></path><path d="M14 6a6 6 0 0 1 6 6v3"></path><path d="M4 15v-3a6 6 0 0 1 6-6"></path><rect x="2" y="15" width="20" height="4" rx="1"></rect></svg><span>01</span></div><h3>Генеральный подряд</h3><p>Полный цикл строительно-монтажных работ с контролем качества и соблюдением нормативных требований.</p><div class="service-line"></div></article><article class="service-card"><div class="service-card-top"><svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-check"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg><span>02</span></div><h3>Управление проектами</h3><p>От идеи и проектирования до ввода в эксплуатацию. Единый центр ответственности за сроки и бюджет.</p><div class="service-line"></div></article><article class="service-card"><div class="service-card-top"><svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings2"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg><span>03</span></div><h3>Инженерные сети</h3><p>Проектирование и монтаж современных систем жизнеобеспечения для объектов различного назначения.</p><div class="service-line"></div></article><article class="service-card"><div class="service-card-top"><svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg><span>04</span></div><h3>Капитальное строительство</h3><p>Создание новых объектов и организация всех процессов строительства от площадки до результата.</p><div class="service-line"></div></article><article class="service-card"><div class="service-card-top"><svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg><span>05</span></div><h3>Реконструкция и ремонт</h3><p>Масштабная модернизация существующих объектов с сохранением их функциональности и ценности.</p><div class="service-line"></div></article></div></div></section><section class="section projects-section" id="projects"><div class="container"><div class="section-topline projects-heading"><div class="section-heading"><div class="eyebrow"><span></span> Реализованные проекты</div><h2>Опыт, который виден в результате</h2></div><p>Работаем с коммерческими, социальными и государственными объектами.</p></div><div class="projects-grid"><article class="project-card project-featured"><div class="project-image-wrap"><img src="images/avrora.webp" alt="ЖК «Аврора», Краснодар" loading="eager"/><span class="project-category">Жилой комплекс</span></div><div class="project-content"><div class="project-location">Краснодар</div><h3>ЖК «Аврора»</h3><p>Современный жилой комплекс с развитой инфраструктурой и благоустроенной территорией.</p><p class="project-detail">Управление масштабным жилищным строительством с соблюдением архитектурного облика и требований к качеству.</p><div class="project-mark"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> ЛК ГРУПП</div></div></article><article class="project-card "><div class="project-image-wrap"><img src="images/hospital.webp" alt="Городская больница №2, Череповец" loading="lazy"/><span class="project-category">Социальный объект</span></div><div class="project-content"><div class="project-location">Череповец</div><h3>Городская больница №2</h3><p>Социально значимый объект с повышенными требованиями к безопасности и надёжности.</p><div class="project-mark"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> ЛК ГРУПП</div></div></article><article class="project-card "><div class="project-image-wrap"><img src="images/pervobank.webp" alt="Здание «Первобанк», Самара" loading="lazy"/><span class="project-category">Коммерческая недвижимость</span></div><div class="project-content"><div class="project-location">Самара</div><h3>Здание «Первобанк»</h3><p>Реконструкция и отделка офисного здания бизнес-класса.</p><div class="project-mark"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> ЛК ГРУПП</div></div></article><article class="project-card "><div class="project-image-wrap"><img src="images/academy.webp" alt="Столовая ВКА им. А. Ф. Можайского, Объект Минобороны РФ" loading="lazy"/><span class="project-category">Инфраструктурный объект</span></div><div class="project-content"><div class="project-location">Объект Минобороны РФ</div><h3>Столовая ВКА им. А. Ф. Можайского</h3><p>Строительство и оснащение столовой для Военно-космической академии.</p><div class="project-mark"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> ЛК ГРУПП</div></div></article><article class="project-card "><div class="project-image-wrap"><img src="images/lesnaya.webp" alt="База отдыха «Лесная», АО «Апатит»" loading="lazy"/><span class="project-category">Рекреационный объект</span></div><div class="project-content"><div class="project-location">АО «Апатит»</div><h3>База отдыха «Лесная»</h3><p>Проект «под ключ» в удалённой локации с обеспечением всей необходимой инфраструктуры.</p><div class="project-mark"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> ЛК ГРУПП</div></div></article></div></div></section><section class="section process-section" id="process"><div class="container"><div class="section-heading process-heading"><div class="eyebrow"><span></span> Системный подход</div><h2>Шесть шагов к готовому объекту</h2><p>Каждый этап фиксируется документально и подтверждается отчётностью.</p></div><div class="process-grid"><article class="process-step"><span class="step-number">01</span><div><h3>Анализ проекта</h3><p>Изучаем документацию, цели, исходные данные и технические требования.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3 15 2 2 4-4"></path></svg></article><article class="process-step"><span class="step-number">02</span><div><h3>Формирование бюджета</h3><p>Определяем стоимость и создаём понятную финансовую модель проекта.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3 15 2 2 4-4"></path></svg></article><article class="process-step"><span class="step-number">03</span><div><h3>Планирование</h3><p>Разрабатываем график работ, этапы и контрольные точки реализации.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3 15 2 2 4-4"></path></svg></article><article class="process-step"><span class="step-number">04</span><div><h3>Подбор подрядчиков</h3><p>Организуем участников строительства и распределяем ответственность.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3 15 2 2 4-4"></path></svg></article><article class="process-step"><span class="step-number">05</span><div><h3>Контроль выполнения</h3><p>Контролируем качество, сроки, материалы и документируем прогресс.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3 15 2 2 4-4"></path></svg></article><article class="process-step"><span class="step-number">06</span><div><h3>Сдача объекта</h3><p>Завершаем проверки, оформляем документацию и передаём результат.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3 15 2 2 4-4"></path></svg></article></div></div></section><section class="section principles-section"><div class="container principles-layout"><div class="principles-intro"><div class="eyebrow"><span></span> Наш подход</div><h2>Управляем процессом.<br/>Отвечаем за результат.</h2><p>Строгий контроль на каждом этапе — от сметы и материалов до финальной документации.</p></div><div class="principles-list"><article><span>01</span><div><h3>Контроль качества</h3><p>Жёсткий контроль сметы и качества материалов. Фото- и видеофиксация этапов работ.</p></div></article><article><span>02</span><div><h3>Финансовая дисциплина</h3><p>Прозрачное движение средств и ответственность за бюджет на каждом этапе.</p></div></article><article><span>03</span><div><h3>Регулярная отчётность</h3><p>Понятный статус проекта и документальное подтверждение выполненных работ.</p></div></article></div></div></section><section class="closing-section"><div class="closing-grid" aria-hidden="true"></div><div class="container closing-inner"><div class="closing-label">ЛК ГРУПП</div><h2>Мы управляем —<br/><em>вы получаете результат.</em></h2><p>Масштаб. Контроль. Результат.</p><a class="button button-gold" href="#about">Узнать больше о компании <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></section><section class="section contacts-section" id="contacts"><div class="container"><div class="section-topline"><div class="section-heading"><div class="eyebrow"><span></span> Контакты</div><h2>Свяжитесь с нами</h2></div><p>Обсудим задачи вашего проекта, сроки и формат сотрудничества.</p></div><div class="contacts-grid"><article class="contact-card"><div class="contact-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div><div><div class="contact-label">Телефон</div><a class="contact-value" href="tel:+74993910663">+7 499 391-06-63</a><p class="contact-note">Для оперативной связи по текущим и новым проектам.</p></div></article><article class="contact-card"><div class="contact-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></div><div><div class="contact-label">Электронная почта</div><a class="contact-value" href="mailto:info@лк-групп.рф">info@лк-групп.рф</a><p class="contact-note">Для проектной документации, запросов и коммерческих предложений.</p></div></article></div></div></section></main><footer class="site-footer"><div class="container footer-top"><a class="brand footer-brand" href="#top" aria-label="ЛК Групп — наверх"><img src="images/lk-grupp-logo.webp" alt="Логотип ЛК Групп"/><span class="brand-name">ЛК ГРУПП<small>ГЕНПОДРЯДЧИК</small></span></a><nav class="footer-nav" aria-label="Навигация в подвале"><a href="#about">О компании</a><a href="#services">Направления</a><a href="#projects">Проекты</a><a href="#process">Как работаем</a><a href="#contacts">Контакты</a></nav><a class="to-top" href="#top" aria-label="Вернуться наверх"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div><div class="container footer-bottom"><span>© 2026 ЛК Групп. Все права защищены.</span><span>Управление и реализация строительных проектов</span></div></footer></div>
+<script>
+(function () {
+  var header = document.querySelector('.site-header');
+  var button = document.querySelector('.menu-toggle');
+  var nav = document.querySelector('.main-nav');
+  function onScroll() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  function closeMenu() {
+    if (!button || !nav) return;
+    nav.classList.remove('is-open');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', 'Открыть меню');
+    button.innerHTML = '☰';
+  }
+  if (button && nav) {
+    button.addEventListener('click', function () {
+      var open = !nav.classList.contains('is-open');
+      nav.classList.toggle('is-open', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      button.innerHTML = open ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeMenu();
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();</script>
+</body>
+</html>

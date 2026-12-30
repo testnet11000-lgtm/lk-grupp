@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: lk-grupp
+    runtime: static
+    buildCommand: echo "No build required"
+    staticPublishPath: .
